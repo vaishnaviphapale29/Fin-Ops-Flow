@@ -110,6 +110,17 @@ Fin-Ops-Flow/
 
 AWS and Azure mock billing data generation, data cleaning, and validation modules have been developed successfully. The project is progressing toward cloud cost standardization and analytics.
 
+### CSV to Parquet Conversion Module
+
+I developed a CSV to Parquet conversion module using Python, Pandas, and PyArrow.
+
+First, I loaded the cleaned AWS and Azure billing CSV files. Then, I converted the data into Parquet format using Pandas and the PyArrow engine.
+
+I used Snappy compression to reduce storage size. After conversion, I read the Parquet files again to verify the record count and column names.
+
+Finally, I generated a conversion summary for both cloud providers.
+
+This module prepares the cleaned billing data for efficient storage and further analysis using DuckDB.
 ---
 
 **Developed as part of the Infotact Solutions Data Analytics Internship.**

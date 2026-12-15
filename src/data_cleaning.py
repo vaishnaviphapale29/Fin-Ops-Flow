@@ -118,6 +118,9 @@ def clean_billing_data(file_path, provider_name):
         PROCESSED_DIR / 
         f"Cleaned_{provider_name.lower()}_billing.csv"
     )
+    
+    # Save CSV file
+    df.to_csv(output_file, index=False)
 
     # Create quality report
     report = {
