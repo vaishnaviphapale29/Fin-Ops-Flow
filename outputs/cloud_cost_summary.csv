@@ -1,0 +1,9 @@
+Provider,Service,Total_Records,Total_Cost_USD
+AWS,S3,34,7946.24
+Azure,Blob Storage,28,7805.86
+Azure,SQL Database,29,6610.29
+AWS,RDS,24,6370.12
+AWS,Lambda,20,6161.58
+Azure,Azure Functions,22,5766.43
+AWS,EC2,22,5728.92
+Azure,Virtual Machines,21,5676.99
