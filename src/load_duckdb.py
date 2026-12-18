@@ -3,9 +3,9 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-# --------------------------------------------------
-# 1. Project Paths
-# --------------------------------------------------
+# ==========================================================
+# 1. PROJECT PATHS
+# ==========================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -19,100 +19,358 @@ DB_FILE = BASE_DIR / "data" / "finops.duckdb"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# --------------------------------------------------
-# 2. Check Parquet Files
-# --------------------------------------------------
+# ==========================================================
+# 2. REQUIRED COLUMNS
+# ==========================================================
 
-for file in [AWS_FILE, AZURE_FILE]:
-    if not file.exists():
-        raise FileNotFoundError(f"File not found: {file}")
+REQUIRED_COLUMNS = [
+    "Date",
+    "Account_ID",
+    "Service",
+    "Region",
+    "Usage_Amount",
+    "Usage_Unit",
+    "Cost_USD"
+]
 
-# --------------------------------------------------
-# 3. Connect to DuckDB
-# --------------------------------------------------
+# ==========================================================
+# 3. CHECK INPUT FILES
+# ==========================================================
 
-connection = duckdb.connect(str(DB_FILE))
+def check_input_files():
 
-print("\nDuckDB database connected successfully!")
+    print("\nChecking input files...")
 
-# --------------------------------------------------
-# 4. Load AWS and Azure Data
-# --------------------------------------------------
+    files = [AWS_FILE, AZURE_FILE]
 
-connection.execute(
-    "CREATE OR REPLACE TABLE aws_billing AS "
-    "SELECT * FROM read_parquet(?)",
-    [str(AWS_FILE)]
-)
+    for file in files:
 
-connection.execute(
-    "CREATE OR REPLACE TABLE azure_billing AS "
-    "SELECT * FROM read_parquet(?)",
-    [str(AZURE_FILE)]
-)
+        if not file.exists():
+            raise FileNotFoundError(
+                f"Required file not found: {file}"
+            )
 
-print("AWS and Azure data loaded successfully!")
+        print(f"Found: {file.name}")
 
-# --------------------------------------------------
-# 5. Create Combined Billing View
-# --------------------------------------------------
 
-connection.execute("""
-    CREATE OR REPLACE VIEW all_billing AS
+# ==========================================================
+# 4. CONNECT TO DUCKDB
+# ==========================================================
 
-    SELECT 'AWS' AS Provider, * FROM aws_billing
+def connect_database():
 
-    UNION ALL
+    connection = duckdb.connect(str(DB_FILE))
 
-    SELECT 'Azure' AS Provider, * FROM azure_billing
-""")
+    print("\nDuckDB connected successfully!")
 
-# --------------------------------------------------
-# 6. Verify Records
-# --------------------------------------------------
+    return connection
 
-record_count = connection.execute("""
-    SELECT Provider, COUNT(*) AS Total_Records
-    FROM all_billing
-    GROUP BY Provider
-""").df()
 
-print("\nRecord Verification:")
-print(record_count.to_string(index=False))
+# ==========================================================
+# 5. VALIDATE PARQUET COLUMNS
+# ==========================================================
 
-# --------------------------------------------------
-# 7. Cloud Cost Analysis
-# --------------------------------------------------
+def validate_columns(connection, file_path, provider):
 
-cost_summary = connection.execute("""
-    SELECT
-        Provider,
-        Service,
-        COUNT(*) AS Total_Records,
-        ROUND(SUM(Cost_USD), 2) AS Total_Cost_USD
-    FROM all_billing
-    GROUP BY Provider, Service
-    ORDER BY Total_Cost_USD DESC
-""").df()
+    df = connection.execute(
+        "SELECT * FROM read_parquet(?) LIMIT 0",
+        [str(file_path)]
+    ).df()
 
-print("\nCloud Cost Summary:")
-print(cost_summary.to_string(index=False))
+    missing_columns = [
+        col for col in REQUIRED_COLUMNS
+        if col not in df.columns
+    ]
 
-# --------------------------------------------------
-# 8. Save Analysis Report
-# --------------------------------------------------
+    if missing_columns:
+        raise ValueError(
+            f"{provider} missing columns: {missing_columns}"
+        )
 
-report_file = OUTPUT_DIR / "cloud_cost_summary.csv"
+    print(f"{provider} column validation successful.")
 
-cost_summary.to_csv(report_file, index=False)
 
-print(f"\nReport saved at: {report_file}")
-print(f"Database saved at: {DB_FILE}")
+# ==========================================================
+# 6. LOAD AWS AND AZURE DATA
+# ==========================================================
 
-# --------------------------------------------------
-# 9. Close Connection
-# --------------------------------------------------
+def load_billing_data(connection):
 
-connection.close()
+    connection.execute("""
+        CREATE OR REPLACE TABLE aws_billing AS
+        SELECT *
+        FROM read_parquet(?)
+    """, [str(AWS_FILE)])
 
-print("\nDuckDB processing completed successfully!")
+    connection.execute("""
+        CREATE OR REPLACE TABLE azure_billing AS
+        SELECT *
+        FROM read_parquet(?)
+    """, [str(AZURE_FILE)])
+
+    connection.execute("""
+        CREATE OR REPLACE VIEW all_billing AS
+
+        SELECT 'AWS' AS Provider, *
+        FROM aws_billing
+
+        UNION ALL
+
+        SELECT 'Azure' AS Provider, *
+        FROM azure_billing
+    """)
+
+    print("\nAWS and Azure data loaded successfully!")
+
+
+# ==========================================================
+# 7. DATA VALIDATION REPORT
+# ==========================================================
+
+def generate_validation_report(connection):
+
+    query = """
+        SELECT
+            Provider,
+
+            COUNT(*) AS Total_Records,
+
+            SUM(
+                CASE WHEN Date IS NULL
+                OR Account_ID IS NULL
+                OR Service IS NULL
+                OR Region IS NULL
+                OR Usage_Amount IS NULL
+                OR Usage_Unit IS NULL
+                OR Cost_USD IS NULL
+                THEN 1 ELSE 0 END
+            ) AS Records_With_Missing_Values,
+
+            SUM(
+                CASE WHEN TRY_CAST(Date AS DATE) IS NULL
+                THEN 1 ELSE 0 END
+            ) AS Invalid_Date_Records,
+
+            SUM(
+                CASE WHEN TRY_CAST(Usage_Amount AS DOUBLE) < 0
+                OR TRY_CAST(Cost_USD AS DOUBLE) < 0
+                THEN 1 ELSE 0 END
+            ) AS Negative_Value_Records
+
+        FROM all_billing
+        GROUP BY Provider
+        ORDER BY Provider
+    """
+
+    report = connection.execute(query).df()
+
+    report.to_csv(
+        OUTPUT_DIR / "data_validation_report.csv",
+        index=False
+    )
+
+    print("\nData Validation Report:")
+    print(report.to_string(index=False))
+
+    return report
+
+
+# ==========================================================
+# 8. OVERALL CLOUD COST SUMMARY
+# ==========================================================
+
+def generate_cloud_cost_summary(connection):
+
+    query = """
+        SELECT
+            Provider,
+            COUNT(*) AS Total_Records,
+            ROUND(SUM(Cost_USD), 2) AS Total_Cost_USD,
+            ROUND(AVG(Cost_USD), 2) AS Average_Cost_USD,
+            ROUND(MIN(Cost_USD), 2) AS Minimum_Cost_USD,
+            ROUND(MAX(Cost_USD), 2) AS Maximum_Cost_USD
+
+        FROM all_billing
+
+        GROUP BY Provider
+        ORDER BY Total_Cost_USD DESC
+    """
+
+    report = connection.execute(query).df()
+
+    report.to_csv(
+        OUTPUT_DIR / "cloud_cost_summary.csv",
+        index=False
+    )
+
+    print("\nOverall Cloud Cost Summary:")
+    print(report.to_string(index=False))
+
+    return report
+
+
+# ==========================================================
+# 9. DAILY CLOUD COST ANALYSIS
+# ==========================================================
+
+def generate_daily_cost_report(connection):
+
+    query = """
+        SELECT
+            TRY_CAST(Date AS DATE) AS Billing_Date,
+            Provider,
+            ROUND(SUM(Cost_USD), 2) AS Daily_Cost_USD
+
+        FROM all_billing
+
+        WHERE TRY_CAST(Date AS DATE) IS NOT NULL
+
+        GROUP BY Billing_Date, Provider
+        ORDER BY Billing_Date, Provider
+    """
+
+    report = connection.execute(query).df()
+
+    report.to_csv(
+        OUTPUT_DIR / "daily_cloud_cost.csv",
+        index=False
+    )
+
+    print("\nDaily Cloud Cost Analysis:")
+    print(report.head(10).to_string(index=False))
+
+    return report
+
+
+# ==========================================================
+# 10. ACCOUNT-WISE COST ANALYSIS
+# ==========================================================
+
+def generate_account_cost_report(connection):
+
+    query = """
+        SELECT
+            Provider,
+            Account_ID,
+            COUNT(*) AS Total_Records,
+            ROUND(SUM(Cost_USD), 2) AS Total_Cost_USD
+
+        FROM all_billing
+
+        GROUP BY Provider, Account_ID
+        ORDER BY Total_Cost_USD DESC
+    """
+
+    report = connection.execute(query).df()
+
+    report.to_csv(
+        OUTPUT_DIR / "account_cost_summary.csv",
+        index=False
+    )
+
+    print("\nAccount-wise Cost Analysis:")
+    print(report.to_string(index=False))
+
+    return report
+
+
+# ==========================================================
+# 11. SERVICE-WISE COST COMPARISON
+# ==========================================================
+
+def generate_service_cost_report(connection):
+
+    query = """
+        SELECT
+            Provider,
+            Service,
+            COUNT(*) AS Total_Records,
+            ROUND(SUM(Cost_USD), 2) AS Total_Cost_USD,
+            ROUND(AVG(Cost_USD), 2) AS Average_Cost_USD
+
+        FROM all_billing
+
+        GROUP BY Provider, Service
+        ORDER BY Total_Cost_USD DESC
+    """
+
+    report = connection.execute(query).df()
+
+    report.to_csv(
+        OUTPUT_DIR / "service_cost_comparison.csv",
+        index=False
+    )
+
+    print("\nService-wise Cost Comparison:")
+    print(report.to_string(index=False))
+
+    return report
+
+
+# ==========================================================
+# 12. MAIN EXECUTION
+# ==========================================================
+
+def main():
+
+    print("\n" + "=" * 60)
+    print("FINOPSFLOW - CLOUD COST ANALYTICS ENGINE")
+    print("=" * 60)
+
+    check_input_files()
+
+    connection = connect_database()
+
+    try:
+
+        validate_columns(connection, AWS_FILE, "AWS")
+        validate_columns(connection, AZURE_FILE, "Azure")
+
+        load_billing_data(connection)
+
+        print("\nTotal Record Verification:")
+
+        verification = connection.execute("""
+            SELECT
+                Provider,
+                COUNT(*) AS Total_Records
+            FROM all_billing
+            GROUP BY Provider
+            ORDER BY Provider
+        """).df()
+
+        print(verification.to_string(index=False))
+
+        # Generate analytical reports
+
+        generate_validation_report(connection)
+
+        generate_cloud_cost_summary(connection)
+
+        generate_daily_cost_report(connection)
+
+        generate_account_cost_report(connection)
+
+        generate_service_cost_report(connection)
+
+        print("\n" + "=" * 60)
+        print("ALL ANALYTICAL REPORTS GENERATED SUCCESSFULLY!")
+        print("=" * 60)
+
+        print(f"\nDatabase: {DB_FILE}")
+        print(f"Reports Folder: {OUTPUT_DIR}")
+
+    finally:
+
+        connection.close()
+
+        print("\nDuckDB connection closed.")
+
+
+# ==========================================================
+# 13. RUN PROJECT
+# ==========================================================
+
+if __name__ == "__main__":
+
+    main()

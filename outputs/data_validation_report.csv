@@ -1,0 +1,3 @@
+Provider,Total_Records,Records_With_Missing_Values,Invalid_Date_Records,Negative_Value_Records
+AWS,100,0.0,0.0,0.0
+Azure,100,0.0,0.0,0.0
