@@ -1,61 +1,145 @@
-# Project Progress Report – FinOpsFlow
+# FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine
 
-**Project Title:** Cloud Cost Intelligence & Unit Economics Engine  
-**Organization:** Infotact Solutions  
-**Domain:** Data Analytics & FinOps
+## Project Overview
+FinOpsFlow is a Cloud Cost Intelligence and Unit Economics project designed to analyze cloud billing data, monitor infrastructure spending, and generate meaningful cost insights.
 
-### Day 1 – Project Understanding & Environment Setup
-- Understood the project objectives, requirements, and workflow.
-- Studied the basics of FinOps and cloud cost analytics.
-- Created the project folder structure.
-- Configured the Python environment.
-- Installed the required Python libraries.
-- Created and connected the GitHub repository.
+The project aims to standardize cloud billing data from AWS and Azure, analyze cloud expenses, and help organizations understand their cloud spending patterns.
 
-### Day 2 – Mock Data Generation
-- Studied AWS and Azure billing data structures.
-- Generated synthetic AWS and Azure billing datasets using Python, Pandas, and NumPy.
-- Included billing dates, account IDs, services, regions, usage details, and costs.
-- Saved raw billing datasets in CSV format.
+## Objectives
+- Analyze AWS and Azure cloud billing data.
+- Clean and validate billing datasets.
+- Convert CSV billing files into Parquet format.
+- Store and analyze data using DuckDB.
+- Generate provider-wise, account-wise, service-wise, and daily cost reports.
+- Visualize cloud spending trends.
+- Identify unusual spending patterns.
+- Calculate unit economics using application usage metrics.
 
-### Day 3 – Data Cleaning & Validation
-- Developed a Python-based data cleaning module.
-- Handled missing values and duplicate records.
-- Validated data types and removed invalid records.
-- Standardized billing dataset columns.
-- Generated a Data Quality Report for AWS and Azure datasets.
+## Technologies Used
+- Python
+- Pandas
+- NumPy
+- PyArrow
+- DuckDB
+- Matplotlib
+- Seaborn
+- SQL
+- Git and GitHub
 
-### Day 4 – CSV to Parquet Conversion
-- Developed a CSV-to-Parquet conversion module using Pandas and PyArrow.
-- Converted cleaned AWS and Azure billing datasets into Parquet format.
-- Applied Snappy compression.
-- Verified converted files by checking record counts and column names.
-- Successfully saved processed Parquet files.
+## Project Structure
 
-### Day 5 – DuckDB Integration & Cloud Cost Analysis
-- Installed and configured DuckDB.
-- Created a local analytical database.
-- Loaded AWS and Azure Parquet datasets into DuckDB.
-- Created a combined billing view using SQL queries.
-- Performed service-wise cloud cost analysis.
-- Verified 200 billing records across both providers.
-- Generated and saved the Cloud Cost Summary report.
+```text
+FinOpsFlow/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── outputs/
+│   └── visualizations/
+│
+├── src/
+│   ├── generate_mock_data.py
+│   ├── data_cleaning.py
+│   ├── convert_to_parquet.py
+│   ├── load_duckdb.py
+│   └── visualize_cost_analysis.py
+│
+├── docs/
+├── tests/
+├── README.md
+└── .gitignore
+```
 
-### Day 6 – Code Improvement & Advanced Cloud Cost Analytics
-- Improved the existing DuckDB analytics module.
-- Organized the code into reusable Python functions.
-- Implemented input file and column validation.
-- Developed data validation and quality reporting.
-- Implemented daily cloud cost analysis.
-- Performed account-wise and service-wise cost analysis.
-- Generated multiple analytical reports in CSV format.
+## Project Workflow
 
-### Overall Project Progress
-Successfully completed the initial project setup, synthetic billing data generation, data cleaning, validation, Parquet conversion, DuckDB integration, and advanced cloud cost analysis.
+1. **Data Generation:** Generate synthetic AWS and Azure billing datasets.
+2. **Data Cleaning:** Handle missing values, duplicate records, invalid values, and data types.
+3. **Data Conversion:** Convert cleaned CSV files into Parquet format using PyArrow.
+4. **Database Integration:** Load Parquet data into DuckDB for analytical queries.
+5. **Cost Analysis:** Generate daily, provider-wise, account-wise, and service-wise cost reports.
+6. **Data Visualization:** Create charts to understand cloud cost trends and comparisons.
 
-### Upcoming Tasks
-- Create cloud cost trend visualizations.
-- Integrate application usage data (DAU).
-- Calculate cost per user and unit economics.
-- Implement cloud spending anomaly detection.
-- Develop an interactive financial dashboard.
+## Current Implemented Features
+- Synthetic AWS and Azure billing data generation.
+- Data cleaning and validation.
+- CSV to Parquet conversion.
+- DuckDB database integration.
+- Cloud cost summary analysis.
+- Daily cloud cost analysis.
+- Account-wise cost analysis.
+- Service-wise cost comparison.
+- Data visualization.
+
+## Upcoming Features
+- FOCUS 1.0 billing data standardization.
+- Unit economics calculations.
+- Cost per user and cost per API call.
+- Anomaly detection using Isolation Forest.
+- Cloud cost dashboard.
+- Spending alerts and advanced analytics.
+
+## Dataset Information
+
+This project currently uses **synthetic AWS and Azure billing datasets** created for development and testing purposes.
+
+The datasets include:
+- Date
+- Account ID
+- Service
+- Region
+- Usage Amount
+- Usage Unit
+- Cost (USD)
+
+These are simulated records and do not represent actual cloud provider billing information.
+
+## How to Run the Project
+
+### 1. Install Required Libraries
+
+```bash
+pip install pandas numpy pyarrow duckdb matplotlib seaborn
+```
+
+### 2. Generate Mock Data
+
+```bash
+python src/generate_mock_data.py
+```
+
+### 3. Clean Billing Data
+
+```bash
+python src/data_cleaning.py
+```
+
+### 4. Convert CSV to Parquet
+
+```bash
+python src/convert_to_parquet.py
+```
+
+### 5. Load Data into DuckDB and Generate Reports
+
+```bash
+python src/load_duckdb.py
+```
+
+### 6. Generate Visualizations
+
+```bash
+python src/visualize_cost_analysis.py
+```
+
+## Project Goal
+
+The main goal of FinOpsFlow is to build a practical cloud financial analytics solution that helps organizations understand infrastructure costs, monitor spending, and make data-driven cost optimization decisions.
+
+## Author
+**Vaishnavi Phapale**
+
+B.E. – Artificial Intelligence and Data Science
+
+## Internship
+Data Associate L1 Intern – Infotact Solutions
