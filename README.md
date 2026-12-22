@@ -132,6 +132,42 @@ python src/load_duckdb.py
 python src/visualize_cost_analysis.py
 ```
 
+### FOCUS 1.0 Standardization Engine
+
+The FOCUS Standardization Engine is designed to convert AWS and Azure billing datasets into a common FOCUS-aligned structure.
+
+**Implemented Activities:**
+- Loaded cleaned AWS and Azure billing datasets.
+- Validated required input columns.
+- Standardized provider-specific column names.
+- Mapped billing account, provider, service, region, usage quantity, and effective cost fields.
+- Combined AWS and Azure billing records into a single dataset.
+- Performed standardized data validation.
+- Exported standardized data into CSV and Parquet formats.
+- Generated a standardization validation report.
+
+**Standardized Fields:**
+- BillingAccountId
+- BillingCurrency
+- BillingPeriodStart
+- BillingPeriodEnd
+- ChargeCategory
+- ChargePeriodStart
+- ChargePeriodEnd
+- EffectiveCost
+- ProviderName
+- RegionName
+- ServiceName
+- UsageQuantity
+- UsageUnit
+
+**Output Files:**
+- `data/processed/focus_standardized.csv`
+- `data/processed/focus_standardized.parquet`
+- `outputs/focus_standardization_report.csv`
+
+**Note:** This is a FOCUS-aligned prototype using the available synthetic billing fields. It does not yet implement the complete FOCUS 1.0 schema.
+
 ## Project Goal
 
 The main goal of FinOpsFlow is to build a practical cloud financial analytics solution that helps organizations understand infrastructure costs, monitor spending, and make data-driven cost optimization decisions.
