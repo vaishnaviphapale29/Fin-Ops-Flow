@@ -168,6 +168,41 @@ The FOCUS Standardization Engine is designed to convert AWS and Azure billing da
 
 **Note:** This is a FOCUS-aligned prototype using the available synthetic billing fields. It does not yet implement the complete FOCUS 1.0 schema.
 
+
+## Day 9 – DAU & API Calls Dataset Generation
+
+### Objective
+Generated synthetic application usage datasets to support cloud cost and unit economics analysis.
+
+### Tasks Completed
+
+**1. DAU Dataset Generation**
+- Generated Daily Active Users (DAU) data.
+- Created daily records for AWS and Azure accounts.
+- Included Date, Account_ID, and DAU columns.
+- Saved the dataset in CSV format.
+
+**2. API Calls Dataset Generation**
+- Generated synthetic daily API request data.
+- Used DAU values to estimate API calls.
+- Included Date, Account_ID, and API_Calls columns.
+- Saved the dataset in CSV format.
+
+### Output Files
+- `data/raw/dau_data.csv`
+- `data/raw/api_calls_data.csv`
+
+### Technologies Used
+- Python
+- Pandas
+- NumPy
+- pathlib
+
+### Outcome
+Successfully generated synthetic DAU and API Calls datasets. These datasets will be used in the next stage to integrate application usage metrics with cloud billing data and calculate unit economics.
+
+*Note: The generated datasets contain synthetic mock data and do not represent actual production usage.*
+
 ## Project Goal
 
 The main goal of FinOpsFlow is to build a practical cloud financial analytics solution that helps organizations understand infrastructure costs, monitor spending, and make data-driven cost optimization decisions.
