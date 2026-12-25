@@ -198,6 +198,127 @@ Generated synthetic application usage datasets to support cloud cost and unit ec
 - NumPy
 - pathlib
 
+# Revenue Generation & Profitability Analysis
+
+## Overview
+
+This module is part of the **FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine** project.
+
+The main objective is to combine cloud infrastructure costs with estimated revenue and analyze account-level profitability.
+
+This module uses synthetic revenue data for development and testing purposes.
+
+## Objectives
+
+- Generate synthetic revenue data using NumPy.
+- Combine revenue data with cloud usage and billing data.
+- Calculate total revenue and cloud costs.
+- Calculate profit and profit margin.
+- Calculate cost per user and revenue per user.
+- Generate account-level profitability reports.
+
+## Technologies Used
+
+- Python
+- Pandas
+- NumPy
+
+## Input Datasets
+
+The module uses the following input file:
+
+`outputs/integrated_usage_cost.csv`
+
+It contains:
+- Date
+- Provider
+- Account_ID
+- Total_Cost_USD
+- DAU
+- API_Calls
+- Cost_Per_User_USD
+- Cost_Per_API_Call_USD
+
+## 1. Revenue Generation
+
+**Python Script:** `src/generate_revenue_data.py`
+
+Revenue per user is generated using NumPy random values between $0.20 and $0.80.
+
+### Formula
+
+`Revenue_USD = DAU × Revenue_Per_User_USD`
+
+The generated revenue dataset is saved as:
+
+`data/raw/revenue_data.csv`
+
+**Result:** 127 records generated.
+
+## 2. Profitability Analysis
+
+**Python Script:** `src/generate_profitability.py`
+
+The revenue dataset is combined with the integrated cloud cost dataset using:
+
+- Date
+- Provider
+- Account_ID
+
+The following metrics are calculated:
+
+### Profit
+
+`Profit_USD = Revenue_USD - Total_Cost_USD`
+
+### Profit Margin
+
+`Profit_Margin_Percent = (Profit_USD / Revenue_USD) × 100`
+
+### Additional Metrics
+
+- Cost Per User
+- Revenue Per User
+- Total Revenue
+- Total Cloud Cost
+- Total Profit
+
+## Output Files
+
+| File | Description |
+|---|---|
+| `data/raw/revenue_data.csv` | Generated synthetic revenue data |
+| `outputs/account_profitability.csv` | Detailed account-level profitability |
+| `outputs/account_profitability_summary.csv` | Profitability summary |
+
+## Results
+
+| Metric | Result |
+|---|---:|
+| Matched Records | 127 |
+| Total Revenue | $181,388.85 |
+| Total Cloud Cost | $52,066.43 |
+| Total Profit | $129,322.42 |
+
+## How to Run
+
+Run the following commands from the project root directory:
+
+```bash
+python src/generate_revenue_data.py
+python src/generate_profitability.py
+```
+
+## Important Note
+
+The revenue values used in this module are synthetically generated for project development and testing.
+
+Therefore, the calculated profit and profitability metrics are simulated results and should not be interpreted as actual business financial performance.
+
+## Project Context
+
+This module extends the FinOpsFlow pipeline by connecting cloud infrastructure costs with estimated revenue, helping demonstrate account-level unit economics and profitability analysis.
+
 ### Outcome
 Successfully generated synthetic DAU and API Calls datasets. These datasets will be used in the next stage to integrate application usage metrics with cloud billing data and calculate unit economics.
 
