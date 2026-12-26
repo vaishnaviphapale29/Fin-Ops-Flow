@@ -1,0 +1,79 @@
+
+version: 2
+
+models:
+  - name: stg_billing
+    columns:
+      - name: Billing_Date
+        data_tests: [not_null]
+      - name: Provider
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AWS', 'Azure']
+      - name: Account_ID
+        data_tests: [not_null]
+      - name: Cost_USD
+        data_tests: [not_null]
+
+  - name: daily_cloud_cost
+    columns:
+      - name: Billing_Date
+        data_tests: [not_null]
+      - name: Provider
+        data_tests: [not_null]
+      - name: Total_Daily_Cost_USD
+        data_tests: [not_null]
+
+  - name: unit_economics
+    columns:
+      - name: Date
+        data_tests: [not_null]
+      - name: Account_ID
+        data_tests: [not_null]
+      - name: Cost_Per_User_USD
+        data_tests: [not_null]
+      - name: Cost_Per_API_Call_USD
+        data_tests: [not_null]
+
+  - name: stg_profitability
+    columns:
+      - name: Profitability_Date
+        data_tests: [not_null]
+      - name: Provider
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['AWS', 'Azure']
+      - name: Account_ID
+        data_tests: [not_null]
+      - name: Revenue_USD
+        data_tests: [not_null]
+      - name: Total_Cost_USD
+        data_tests: [not_null]
+
+  - name: account_profitability
+    columns:
+      - name: Provider
+        data_tests: [not_null]
+      - name: Account_ID
+        data_tests: [not_null]
+      - name: Total_Revenue_USD
+        data_tests: [not_null]
+      - name: Total_Cost_USD
+        data_tests: [not_null]
+      - name: Total_Profit_USD
+        data_tests: [not_null]
+
+  - name: profitability_summary
+    columns:
+      - name: Provider
+        data_tests: [not_null]
+      - name: Total_Revenue_USD
+        data_tests: [not_null]
+      - name: Total_Cost_USD
+        data_tests: [not_null]
+      - name: Total_Profit_USD
+        data_tests: [not_null]
