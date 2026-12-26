@@ -1,0 +1,7 @@
+logs/
+finops_dbt/logs/
+finops_dbt/target/
+*.duckdb
+*.duckdb.wal
+Add-Content .gitignore "`n**/.gitkeep"
+**/.gitkeep
