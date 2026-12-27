@@ -224,12 +224,62 @@ dbt test --project-dir finops_dbt
 - Unit economics calculations
 - dbt profitability pipeline
 - Isolation Forest anomaly detection
+- Webhook alert integration
 
 **Remaining**
-- Webhook alert integration
 - Apache Superset dashboard
 - Cloud cost charts and Sankey visualization
 - Final end-to-end testing and documentation
+
+# Discord Webhook Alert Integration
+
+## Overview
+This module integrates Discord Webhooks with the FinOpsFlow project to send automatic notifications when cloud cost anomalies are detected.
+
+## Features
+- Reads anomaly detection results from a CSV file.
+- Identifies records classified as anomalies.
+- Generates alert messages for detected anomalies.
+- Sends notifications to a Discord channel using Webhooks.
+- Uses environment variables to protect the webhook URL.
+
+## Technologies Used
+- Python
+- Pandas
+- Requests
+- Discord Webhooks
+
+## Input
+`outputs/anomaly_detection_results.csv`
+
+## Output
+Discord notifications containing detected cloud cost anomaly details.
+
+## How to Run
+
+1. Install the required library:
+
+```bash
+pip install requests pandas
+```
+
+2. Set the Discord webhook URL as an environment variable:
+
+```powershell
+$env:DISCORD_WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL"
+```
+
+3. Run the script:
+
+```bash
+python src/send_webhook_alerts.py
+```
+
+## Result
+Successfully integrated Discord Webhook notifications with the anomaly detection module. The system successfully sent 7 anomaly alerts to the Discord channel.
+
+## Note
+This project uses synthetic cloud billing and telemetry data. The webhook URL must remain private and should never be committed to GitHub.
 
 ## 9. Important Notes and Limitations
 
@@ -241,7 +291,6 @@ dbt test --project-dir finops_dbt
 
 ## 10. Future Enhancements
 
-- Integrate webhook notifications for anomaly alerts.
 - Build an Apache Superset financial dashboard.
 - Add interactive cloud cost visualizations.
 - Implement Sankey charts for cost flow analysis.
