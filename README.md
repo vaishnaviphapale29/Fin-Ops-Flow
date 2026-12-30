@@ -1,310 +1,306 @@
 # FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine
 
-## 1. Project Overview
+## Project Overview
 
-FinOpsFlow is a Cloud Cost Intelligence and Unit Economics project designed to analyze cloud billing data, monitor cloud expenses, calculate cost efficiency, and identify unusual spending patterns.
+FinOpsFlow is a cloud cost intelligence and analytics project designed to monitor, analyze, and optimize cloud spending across AWS and Microsoft Azure.
 
-The project processes AWS and Azure billing data, standardizes billing information using a FOCUS-aligned approach, stores data in DuckDB, and combines cloud costs with application usage metrics such as Daily Active Users (DAU) and API Calls.
+The project combines cloud billing data, usage metrics, data engineering, SQL analytics, machine learning, and interactive dashboards to provide useful insights into cloud costs and resource utilization.
 
-It also calculates unit economics, estimates profitability using synthetic revenue data, and detects unusual cloud spending using the Isolation Forest machine learning algorithm.
+It helps analyze cloud spending, understand unit economics, compare cloud providers, and identify unusual cost patterns using anomaly detection.
 
-**Note:** Billing, telemetry, and revenue data used in the current prototype are synthetic.
+**Note:** This project currently uses synthetic (mock) data for development and testing. Real cloud billing data can be integrated in future enhancements.
 
-## 2. Project Objectives
+## Objectives
 
-- Process and clean AWS and Azure billing datasets.
-- Standardize cloud billing data using a FOCUS-aligned structure.
-- Store and analyze cloud billing data using DuckDB.
-- Convert CSV data into Parquet format using PyArrow.
-- Integrate billing costs with DAU and API Calls.
+- Analyze cloud billing data from AWS and Azure.
+- Clean and standardize cloud cost records.
+- Convert CSV datasets into optimized Parquet files.
+- Store and analyze data using DuckDB.
+- Build analytical models using dbt and SQL.
 - Calculate cost per user and cost per API call.
-- Build profitability analysis using dbt and SQL.
-- Detect unusual cloud spending using Isolation Forest.
-- Develop a cloud cost monitoring dashboard.
-- Generate alerts for detected cost anomalies.
+- Analyze account-level profitability using simulated revenue.
+- Detect unusual cloud spending using Machine Learning.
+- Send anomaly alerts through Discord Webhooks.
+- Create interactive dashboards using Apache Superset.
 
-## 3. Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
 | Python | Data processing and automation |
 | Pandas | Data cleaning and analysis |
-| NumPy | Numerical operations and synthetic data generation |
-| PyArrow | CSV and Parquet processing |
+| PyArrow | Parquet conversion and data processing |
 | DuckDB | Analytical database |
-| SQL | Data transformation and analysis |
-| dbt Core | Data transformation pipeline |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Scikit-learn | Anomaly detection |
-| Joblib | Saving the trained ML model |
+| SQL | Data querying and analysis |
+| dbt Core | Data transformation and testing |
+| Apache Superset | Interactive dashboards |
+| Scikit-learn | Isolation Forest anomaly detection |
+| Matplotlib / Seaborn | Data visualization |
+| Docker | Superset environment |
+| Discord Webhooks | Anomaly notifications |
 | Git & GitHub | Version control |
 
-## 4. Project Modules and Progress
+## Project Architecture
 
-### Day 1 – Project Setup
-- Understood project requirements and architecture.
-- Created the project directory structure.
-- Configured Python environment.
-- Installed required libraries.
-- Initialized Git and GitHub repository.
+The project follows a data engineering and analytics workflow.
 
-### Day 2 – Synthetic Billing Data Generation
-- Generated AWS and Azure billing datasets.
-- Created billing records containing dates, accounts, services, regions, usage, and costs.
-- Used Pandas and NumPy for data generation.
+1. **Data Generation:** Synthetic AWS and Azure billing data, DAU data, API calls, and revenue data are generated.
+2. **Data Cleaning:** Missing values, duplicate records, and data quality issues are handled.
+3. **Data Standardization:** Billing information is transformed into a FOCUS-aligned prototype structure.
+4. **Data Conversion:** Cleaned CSV files are converted into Parquet format using PyArrow.
+5. **Data Storage:** Processed datasets are loaded into DuckDB.
+6. **Data Integration:** Billing data is combined with usage metrics.
+7. **Data Transformation:** dbt models transform data and calculate analytical metrics.
+8. **Profitability Analysis:** Simulated revenue and cloud costs are used to calculate account-level profitability.
+9. **Anomaly Detection:** Isolation Forest identifies unusual cost patterns.
+10. **Alert System:** Discord Webhooks send notifications for detected anomalies.
+11. **Visualization:** Apache Superset presents cloud cost insights through interactive dashboards.
 
-### Day 3 – Data Cleaning and Quality Checks
-- Handled missing values.
-- Checked duplicate records.
-- Validated data types and invalid values.
-- Generated a data quality report.
+## Key Features
 
-### Day 4 – Parquet Conversion
-- Processed cleaned billing datasets.
-- Converted CSV files into Parquet format using PyArrow.
-- Used Snappy compression.
-- Verified converted records and columns.
+### 1. Cloud Billing Data Processing
+- Synthetic AWS and Azure billing datasets.
+- Data cleaning and validation.
+- Duplicate and missing-value handling.
+- CSV to Parquet conversion using PyArrow.
 
-### Day 5 – DuckDB Integration
-- Configured DuckDB database.
-- Loaded AWS and Azure billing datasets.
-- Created combined billing views.
-- Performed service-wise and cloud cost analysis.
+### 2. Cloud Cost Analytics
+- Cloud provider cost comparison.
+- Daily cloud cost analysis.
+- Service-wise cost analysis.
+- Account-wise cost analysis.
+- Cloud spending visualizations.
 
-### Day 6 – Advanced DuckDB Analytics
-Generated the following reports:
-- Data Validation Report
-- Cloud Cost Summary
-- Daily Cloud Cost Report
-- Account Cost Summary
-- Service Cost Comparison
+### 3. FOCUS-Aligned Data Standardization
 
-### Day 7 – Cost Analysis Visualization
-Created and saved visualizations:
-- Provider Cost Comparison
-- Daily Cloud Cost Trend
-- Service Cost Analysis
-- Account Cost Analysis
+Billing records are transformed into a common structure inspired by the FinOps Open Cost and Usage Specification (FOCUS).
 
-### Day 8 – FOCUS Standardization
-- Created a FOCUS-aligned billing standardization prototype.
-- Mapped AWS and Azure billing columns into common fields.
-- Generated standardized CSV and Parquet datasets.
-- Created a standardization report.
+This implementation is a FOCUS-aligned prototype and is not claimed to be fully FOCUS 1.0 compliant.
 
-### Day 9 – Application Usage Data Generation
-Generated synthetic application telemetry:
+### 4. Usage and Unit Economics
+
+Billing information is integrated with synthetic usage metrics, including:
 - Daily Active Users (DAU)
 - API Calls
+- Total Cloud Cost
+- Cost Per User
+- Cost Per API Call
 
-These datasets are used to understand the relationship between cloud spending and application usage.
+### 5. Data Transformation with dbt
 
-### Day 10 – Usage and Cost Integration
-- Integrated billing data with DAU and API Calls.
-- Loaded telemetry datasets into DuckDB.
-- Joined billing and usage data using date and account information.
-- Calculated Cost Per User.
-- Calculated Cost Per API Call.
+dbt Core and DuckDB are used to create analytical models.
 
-Generated:
-- `integrated_usage_cost.csv`
+Implemented models include:
+- stg_billing
+- daily_cloud_cost
+- unit_economics
+- stg_profitability
+- account_profitability
+- profitability_summary
 
-### Day 11 – Profitability Analysis and Anomaly Detection
+The project includes dbt data quality tests to validate transformed data.
 
-**Profitability Analysis**
-- Generated synthetic revenue data.
-- Integrated revenue and cloud cost information.
-- Calculated profit and profit margin.
-- Created account-level and provider-level profitability summaries.
-- Implemented dbt models and SQL transformations.
+### 6. Profitability Analysis
 
-**Anomaly Detection**
-- Implemented the Isolation Forest algorithm using Scikit-learn.
-- Analyzed cloud cost, DAU, API Calls, and unit cost metrics.
-- Classified records as Normal or Anomaly.
-- Saved the trained model using Joblib.
-- Generated anomaly reports and visualization.
+Synthetic revenue data is combined with cloud costs to calculate:
+- Total Revenue
+- Total Cloud Cost
+- Account-level Profit
+- Profitability Summary
 
-Current anomaly detection result:
-- Total Records: 127
-- Normal Records: 120
-- Anomaly Records: 7
-- Anomaly Percentage: 5.51%
+Revenue and profit values are simulated for demonstration purposes and do not represent actual business financial performance.
 
-These are model-detected unusual records and require further investigation; they do not automatically indicate fraud or incorrect billing.
+### 7. Machine Learning – Anomaly Detection
 
-## 5. Key Calculations
+Isolation Forest is implemented to identify unusual cloud spending patterns.
 
-**Cost Per User**
+**Model Configuration:**
+- Algorithm: Isolation Forest
+- Number of Estimators: 200
+- Contamination: 0.05
+- Random State: 42
 
-`Cost Per User = Total Cloud Cost / Daily Active Users`
+**Features Used:**
+- Total Cost
+- Daily Active Users
+- API Calls
+- Cost Per User
+- Cost Per API Call
 
-**Cost Per API Call**
+The model identifies unusual records that may require further investigation.
 
-`Cost Per API Call = Total Cloud Cost / Total API Calls`
+### 8. Automated Alerts
 
-**Profit**
+Discord Webhooks are integrated to send notifications when anomalies are detected.
 
-`Profit = Revenue - Cloud Cost`
+The webhook URL is configured through an environment variable to avoid exposing sensitive information in the source code.
 
-**Profit Margin**
+### 9. Interactive Dashboard
 
-`Profit Margin (%) = (Profit / Revenue) × 100`
+Apache Superset is used to build the FinOpsFlow Cloud Cost Intelligence Dashboard.
 
-## 6. Important Output Files
+The dashboard includes:
+- Total Cloud Cost
+- Average Cost Per User
+- Cost Per API Call
+- AWS vs Azure Cost Comparison
+- Daily Cloud Cost Trend
+- Service-wise Cost Analysis
+- Account-wise Cost Analysis
+- Cloud Provider Cost Distribution
+- Cost vs API Calls Analysis
+- Cloud Cost Anomaly Detection
+- Cloud Cost Flow Analysis (Sankey)
 
-### Data
-- `data/raw/` – Raw billing and synthetic telemetry datasets.
-- `data/processed/` – Cleaned and standardized billing datasets.
-- `data/finops.duckdb` – Local analytical database.
+The dashboard is currently built using synthetic data.
 
-### Reports
-- `outputs/data_validation_report.csv`
-- `outputs/cloud_cost_summary.csv`
-- `outputs/daily_cloud_cost.csv`
-- `outputs/account_cost_summary.csv`
-- `outputs/service_cost_comparison.csv`
-- `outputs/focus_standardization_report.csv`
-- `outputs/integrated_usage_cost.csv`
-- `outputs/account_profitability.csv`
-- `outputs/account_profitability_summary.csv`
-- `outputs/anomaly_detection_results.csv`
-- `outputs/anomaly_summary.csv`
+## Project Results
 
-### Visualizations
-- `outputs/visualizations/provider_cost_comparison.png`
-- `outputs/visualizations/daily_cloud_cost_trend.png`
-- `outputs/visualizations/service_cost_analysis.png`
-- `outputs/visualizations/account_cost_analysis.png`
-- `outputs/visualizations/cloud_cost_anomalies.png`
+The current synthetic-data implementation produced the following results:
 
-## 7. Installation and Execution
+| Metric | Result |
+|---|---:|
+| Integrated Records | 127 |
+| Unique Accounts | 6 |
+| Total Cloud Cost | $52,066.43 |
+| Simulated Revenue | $181,388.85 |
+| Simulated Profit | $129,322.42 |
+| Analyzed Records | 127 |
+| Normal Records | 120 |
+| Detected Anomalies | 7 |
 
-### Step 1 – Clone the Repository
+These values are generated from mock datasets and are intended for project demonstration and testing.
+
+## Project Structure
+
+```text
+Fin-Ops-Flow/
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── src/
+│   ├── generate_mock_data.py
+│   ├── data_cleaning.py
+│   ├── convert_to_parquet.py
+│   ├── load_duckdb.py
+│   ├── focus_standardization.py
+│   ├── generate_dau_data.py
+│   ├── generate_api_calls_data.py
+│   ├── integrate_usage_cost.py
+│   ├── generate_revenue_data.py
+│   ├── generate_profitability.py
+│   ├── detect_cost_anomalies.py
+│   ├── send_webhook_alerts.py
+│   └── add_anomaly_table.py
+│
+├── finops_dbt/
+│   ├── models/
+│   ├── seeds/
+│   └── dbt_project.yml
+│
+├── outputs/
+│   ├── visualizations/
+│   ├── anomaly_detection_results.csv
+│   ├── anomaly_summary.csv
+│   ├── account_profitability.csv
+│   └── account_profitability_summary.csv
+│
+├── reports/
+│   └── FinOpsFlow_Dashboard.pdf
+│
+├── superset-dashboard/
+│   └── Apache Superset setup
+│
+├── README.md
+└── .gitignore
+```
+
+*Note: This is a representative project structure. Generated files, local database files, and configuration files may vary.*
+
+## Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/vaishnaviphapale29/Fin-Ops-Flow.git
 cd Fin-Ops-Flow
 ```
 
-### Step 2 – Install Dependencies
+### 2. Install Python Dependencies
 
 ```bash
-python -m pip install pandas numpy pyarrow duckdb matplotlib seaborn scikit-learn joblib dbt-core dbt-duckdb
+pip install pandas pyarrow duckdb matplotlib seaborn scikit-learn requests dbt-core dbt-duckdb
 ```
 
-### Step 3 – Run Python Modules
+### 3. Run the Data Pipeline
 
-Run the Python scripts from the project root directory in the required order.
+Run the Python scripts from the project root in the required order:
 
-### Step 4 – Configure dbt
+1. Generate mock billing data.
+2. Clean the billing datasets.
+3. Convert CSV files into Parquet.
+4. Load data into DuckDB.
+5. Standardize billing records.
+6. Generate usage metrics.
+7. Integrate usage and billing data.
+8. Generate simulated revenue and profitability.
+9. Run anomaly detection.
+10. Configure and run Discord alerts.
 
-Configure the DuckDB database path in the dbt profile file.
-
-Run:
+### 4. Run dbt Models
 
 ```bash
-dbt debug --project-dir finops_dbt
-dbt seed --project-dir finops_dbt
-dbt run --project-dir finops_dbt
-dbt test --project-dir finops_dbt
+cd finops_dbt
+dbt debug
+dbt seed
+dbt run
+dbt test
 ```
 
-## 8. Current Project Status
+### 5. Run Apache Superset
 
-**Completed**
-- Billing data generation and cleaning
-- PyArrow Parquet conversion
-- DuckDB integration and analytics
-- Cost analysis visualizations
-- FOCUS-aligned standardization prototype
-- DAU and API Calls generation
-- Billing and usage integration
-- Unit economics calculations
-- dbt profitability pipeline
-- Isolation Forest anomaly detection
-- Webhook alert integration
+Docker Desktop must be installed and running.
 
-**Remaining**
-- Apache Superset dashboard
-- Cloud cost charts and Sankey visualization
-- Final end-to-end testing and documentation
+Start the Superset environment using the provided Docker Compose configuration from the Superset setup directory.
 
-# Discord Webhook Alert Integration
+Open the dashboard interface:
 
-## Overview
-This module integrates Discord Webhooks with the FinOpsFlow project to send automatic notifications when cloud cost anomalies are detected.
+http://localhost:8088
 
-## Features
-- Reads anomaly detection results from a CSV file.
-- Identifies records classified as anomalies.
-- Generates alert messages for detected anomalies.
-- Sends notifications to a Discord channel using Webhooks.
-- Uses environment variables to protect the webhook URL.
+## Anomaly Detection Outputs
 
-## Technologies Used
-- Python
-- Pandas
-- Requests
-- Discord Webhooks
+The anomaly detection process generates:
 
-## Input
-`outputs/anomaly_detection_results.csv`
+- `outputs/anomaly_detection_results.csv`
+- `outputs/anomaly_summary.csv`
+- `outputs/visualizations/cloud_cost_anomalies.png`
+- `outputs/isolation_forest_model.pkl`
 
-## Output
-Discord notifications containing detected cloud cost anomaly details.
+The anomaly score is not a probability. Detected anomalies should be investigated before taking action.
 
-## How to Run
+## Future Enhancements
 
-1. Install the required library:
+- Integrate real AWS and Azure billing datasets.
+- Implement automated billing data ingestion.
+- Improve FOCUS compliance.
+- Add advanced cloud cost optimization recommendations.
+- Introduce interactive dashboard filters.
+- Improve anomaly detection with real production data.
+- Add alert deduplication and monitoring.
+- Deploy the analytics dashboard in a production environment.
 
-```bash
-pip install requests pandas
-```
+## Conclusion
 
-2. Set the Discord webhook URL as an environment variable:
+FinOpsFlow demonstrates an end-to-end cloud cost analytics workflow by combining data engineering, analytical transformations, machine learning, alert automation, and dashboard visualization.
 
-```powershell
-$env:DISCORD_WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL"
-```
+The project provides a foundation for understanding cloud spending, monitoring usage, analyzing unit economics, and identifying unusual cost patterns.
 
-3. Run the script:
-
-```bash
-python src/send_webhook_alerts.py
-```
-
-## Result
-Successfully integrated Discord Webhook notifications with the anomaly detection module. The system successfully sent 7 anomaly alerts to the Discord channel.
-
-## Note
-This project uses synthetic cloud billing and telemetry data. The webhook URL must remain private and should never be committed to GitHub.
-
-## 9. Important Notes and Limitations
-
-- Current billing, telemetry, and revenue datasets are synthetic.
-- Profitability results are based on simulated revenue and do not represent actual business profit.
-- FOCUS standardization is currently a prototype and is not fully validated against the official FOCUS 1.0 specification.
-- Isolation Forest results are intended for exploratory anomaly detection and require further validation before production use.
-- The DuckDB database file is maintained locally and should not be uploaded to GitHub.
-
-## 10. Future Enhancements
-
-- Build an Apache Superset financial dashboard.
-- Add interactive cloud cost visualizations.
-- Implement Sankey charts for cost flow analysis.
-- Integrate public cloud billing datasets.
-- Improve anomaly detection and monitoring.
-
-## 11. Author
-
-**Vaishnavi Phapale**
-
-B.E. – Artificial Intelligence and Data Science
-
-GitHub: [vaishnaviphapale29](https://github.com/vaishnaviphapale29)
+The current implementation uses synthetic data and can be extended to support real-world cloud billing datasets.
 
 ---
 
-**Project: FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine**
+**Project:** FinOpsFlow – Cloud Cost Intelligence & Unit Economics Engine
+
+**GitHub:** https://github.com/vaishnaviphapale29/Fin-Ops-Flow
