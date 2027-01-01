@@ -1,7 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment secrets
+.env
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# dbt
 logs/
 finops_dbt/logs/
 finops_dbt/target/
-*.duckdb
-*.duckdb.wal
-Add-Content .gitignore "`n**/.gitkeep"
-**/.gitkeep
+
+# Apache Superset source
+superset-dashboard/
