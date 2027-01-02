@@ -1,0 +1,6 @@
+ProviderName,BillingCurrency,Records,Billed_Cost,Effective_Cost,Services
+AWS,USD,94351,833.6123340495,304.32,50
+Google Cloud,USD,2,0.016472999999999998,0.0,2
+Microsoft,USD,4964,567.21035934035,587.27995454424,33
+Oracle,USD,679,26.0832026772,23.0,12
+Oracle,,4,0.0,0.0,2

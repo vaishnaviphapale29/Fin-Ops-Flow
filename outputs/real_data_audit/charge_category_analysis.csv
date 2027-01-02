@@ -1,0 +1,9 @@
+ProviderName,ChargeCategory,Records,Billed_Cost
+AWS,Credit,282,-1196.4532783892
+AWS,Purchase,3,2.318
+AWS,Tax,6,0.0
+AWS,Usage,94060,2027.7476124387001
+Google Cloud,usage,2,0.016472999999999998
+Microsoft,Usage,4964,567.21035934035
+Oracle,Adjustment,256,6.66681263888
+Oracle,Usage,427,19.41639003832
